@@ -71,5 +71,4 @@ You can have as many different models as you want in your app, for example if im
 Once someone's account email is known to a bad actor, they may choose to maliciously time out someone. This is why some other unlock method may be good other than just time (e.g. via email) - which can easily be done with Devise, but this is not in the scope of this brief overview
 
 ## In addition to lockable, use another layer of protection against brute force
-Lockable shouldn't be the only layer of defense against a brute force attack, but it's probably the best first option. Also consider one or both of `rack-attack` and the Apache module `mod-evasive` Neither of these will protect against a distributed attack
-
+Lockable shouldn't be the only layer of defense against a brute force attack, but it's probably the best first option. Also consider one or both of `rack-attack` and the Apache module `mod-evasive` Neither of these will protect against a distributed attack though.
