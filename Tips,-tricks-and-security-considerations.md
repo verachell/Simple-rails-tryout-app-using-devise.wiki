@@ -4,7 +4,7 @@ I'm placing these items **in order of greatest importance at the top** to least 
 
 ## Critically important security consideration if using password reset tokens (which is the default in a devise installation)
 
-In a default installation and with default rails logging behavior, you have a risk of the password reset tokens being exposed in plaintext in logging. This is documented in the official devise Wiki at https://github.com/heartcombo/devise?tab=readme-ov-file#password-reset-tokens-and-rails-logs To sum up, password reset tokens are stored in the database as a digest, not as plain text, but need to be careful with default logging behavior in rails which can expose plaintext of these. Gives a non-zero risk of password reset tokens being stolen, but this can be mitigated by changing the default production logger level
+In a default installation and with default rails logging behavior, you have a risk of the password reset tokens being exposed in plaintext in logging. This is documented in the official devise Wiki at https://github.com/heartcombo/devise?tab=readme-ov-file#password-reset-tokens-and-rails-logs To sum up, password reset tokens are stored in the database as a digest, not as plain text, but need to be careful with default logging behavior in rails which can expose plaintext of these. Gives a non-zero risk of password reset tokens being stolen, but **this can be mitigated by changing the default production logger level**
 
 ## Default behavior of forgot password or didn't receive unlock instructions will say if email isn't found
 If we do `forgot password` on an email that's not in the database, it says email not found. If we do it on an email that IS in the database, it seems to go ok. So you can tell if the email is or isn't in the database on a default install. The same situation applies to if we do `didn't receive unlock instructions`. Therefore, you probably want to mitigate this in a default install (I haven't looked into how)
@@ -28,6 +28,8 @@ irb(main):004> myuser.save!
 => true
 ```
 
+The user will now be able to log in normally
+
 ## Deleting a user manually
 This can also be done through the rails console. You need to be certain you're able to do an activerecord query that returns the correct user! For example (in console):
 
@@ -40,10 +42,22 @@ The user now cannot log in.
 
 The sqlite database however will still be able to grep a match for the old deleted user, at least in this example using sqlite. **Understand that deleting an old user can still leak references to it for anyone who has access to the database (e.g. if published as part of a GitHub repo)** This can be uncovered using `grep` (for known user email) or `strings` (to expose user emails)
 
+## It's difficult to allow the user to edit their own password when logged in if not using registerable
 
+If you're not using :registerable, then it's not clear (to me) how to allow users to edit their own password from inside the system without using a password reset token through email. 
 
+There are some instructions in the official devise Wiki on this at https://github.com/heartcombo/devise/wiki/How-To:-Allow-users-to-edit-their-password Unfortunately these instructions seem out of date, or at least don't work with what I'm doing here, or else I'm doing something wrong. In any case, it's not an easy change to make.
 
+The reason it's not easy is that info from here https://www.ruby-forum.com/t/update-password-with-devise/198201/6 shows that by default changing passwords is done via the reset link. Therefore, the route `/users/password/edit` doesn't go anywhere. This edit password feature is part of the recoverable module. You can access this with Registerable, but if you don't have registerable on, you can't change password easily (without having to code own stuff like controller for it, from looks of it). 
 
+You manually update a user password in the rails console as follows from https://stackoverflow.com/questions/25539545/how-do-i-manually-change-update-a-user-password-in-devise-3-2-x
 
+```
+user = User.find_by_email("myemail.com")
+user.password = "newSuperSecret"
+user.save
+```
+
+However, it feels like a bit of a catch-22 that users can only update own password with registerable module, BUT on other hand if you don't want random ppl signing up then you should disable registerable.... which means users can't update own password from when already inside the app, other than using the reset mechanism via email, which you (for security reasons) might not want to have???
 
 
