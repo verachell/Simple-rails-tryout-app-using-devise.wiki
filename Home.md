@@ -10,7 +10,7 @@ This app uses sqlite and is in the development environment. This is not a produc
 
 - 1 page whose URL may be widely known but whose content may only be accessed by a logged-in user (e.g. user dashboard) `localhost:3000/mydashboard`
 
-- 1 page whose URL is not desired to be widely known outside of the organization and therefore returns a 404 unless accessed by a logged in user (e.g. unpublished blog posts that you don't want outsiders to know are even upcoming. Or a status page that gives devs info about the app, or anything else you want to tell search engines "nothing to see here" as opposed to insufficient permissions)
+- 1 very secret page whose URL is not desired to be widely known outside of the organization and therefore returns a 404 unless accessed by a logged in user (e.g. unpublished blog posts that you don't want outsiders to know are even upcoming. Or a status page that gives devs info about the app, or anything else you want to tell search engines "nothing to see here" as opposed to insufficient permissions) `localhost:3000/nothing-to-see-here`
 
 - 1 page which can be accessed by anyone but which displays additional or different content when accessed by a logged-in user
 
