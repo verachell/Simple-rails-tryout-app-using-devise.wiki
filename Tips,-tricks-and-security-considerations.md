@@ -1,0 +1,49 @@
+These are not an exhaustive list of things to know about devise! It's things I came across during the course of this installation.
+
+I'm placing these items **in order of greatest importance at the top** to least importance at the bottom. 
+
+## Critically important security consideration if using password reset tokens (which is the default in a devise installation)
+
+In a default installation and with default rails logging behavior, you have a risk of the password reset tokens being exposed in plaintext in logging. This is documented in the official devise Wiki at https://github.com/heartcombo/devise?tab=readme-ov-file#password-reset-tokens-and-rails-logs To sum up, password reset tokens are stored in the database as a digest, not as plain text, but need to be careful with default logging behavior in rails which can expose plaintext of these. Gives a non-zero risk of password reset tokens being stolen, but this can be mitigated by changing the default production logger level
+
+## Default behavior of forgot password or didn't receive unlock instructions will say if email isn't found
+If we do `forgot password` on an email that's not in the database, it says email not found. If we do it on an email that IS in the database, it seems to go ok. So you can tell if the email is or isn't in the database on a default install. The same situation applies to if we do `didn't receive unlock instructions`. Therefore, you probably want to mitigate this in a default install (I haven't looked into how)
+
+## To set up a user manually - for example if you don't want users being registerable
+You can set up a user manually in the rails console covered in a tutorial at https://dev.to/kevinluo201/introduction-to-devise-modules-and-enable-all-of-them-4p25#database_authenticatable You would do it like this:
+
+```
+irb(main):002> myuser = User.new(email: 'test@test.purpose')
+```
+The output of this was:
+```
+=> #<User id: nil, email: "test@test.purpose", created_at: nil, updated_at:...
+irb(main):003> myuser.password = 'Catdog33'
+=> "Catdog33"
+irb(main):004> myuser.save!
+ TRANSACTION (0.4ms)  begin transaction
+  User Exists? (18.8ms)  SELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?  [["email", "test@test.purpose"], ["LIMIT", 1]]
+  User Create (1.1ms)  INSERT INTO "users" ("email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "failed_attempts", "unlock_token", "locked_at", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"  [["email", "test@test.purpose"], ["encrypted_password", "[FILTERED]"], ["reset_password_token", "[FILTERED]"], ["reset_password_sent_at", "[FILTERED]"], ["remember_created_at", nil], ["failed_attempts", 0], ["unlock_token", "[FILTERED]"], ["locked_at", nil], ["created_at", "2024-03-20 18:59:15.403932"], ["updated_at", "2024-03-20 18:59:15.403932"]]
+  TRANSACTION (55.9ms)  commit transaction
+=> true
+```
+
+## Deleting a user manually
+This can also be done through the rails console. You need to be certain you're able to do an activerecord query that returns the correct user! For example (in console):
+
+```
+firstuser = User.where(id:1)
+User.delete(firstuser)
+```
+
+The user now cannot log in.
+
+The sqlite database however will still be able to grep a match for the old deleted user, at least in this example using sqlite. **Understand that deleting an old user can still leak references to it for anyone who has access to the database (e.g. if published as part of a GitHub repo)** This can be uncovered using `grep` (for known user email) or `strings` (to expose user emails)
+
+
+
+
+
+
+
+
