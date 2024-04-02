@@ -67,6 +67,9 @@ Can you change mount point later? (Don't know - looks like it wouldn't be easy s
 
 You can have as many different models as you want in your app, for example if implementing scoped user roles. You can't allow their sign in URL's to collide though, so you'd have to be clear what you're mapping to what if you're making any changes to routes.rb
 
+## Consider how to mitigate against malicious time-outs
+Once someone's account email is known to a bad actor, they may choose to maliciously time out someone. This is why some other unlock method may be good other than just time (e.g. via email) - which can easily be done with Devise, but this is not in the scope of this brief overview
+
 ## In addition to lockable, use another layer of protection against brute force
-Lockable shouldn't be the only layer of defense against a brute force attack, but it's probably the best first option. Also consider one or both of `rack-attack` and the Apache module `mod-evasive` Note that neither of these will protect against a distributed attack
+Lockable shouldn't be the only layer of defense against a brute force attack, but it's probably the best first option. Also consider one or both of `rack-attack` and the Apache module `mod-evasive` Neither of these will protect against a distributed attack
 
