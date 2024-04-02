@@ -22,6 +22,9 @@ add password
 ```
 irb(main):003> myuser.password = 'Catdog33'
 => "Catdog33"
+```
+save user to database
+```
 irb(main):004> myuser.save!
  TRANSACTION (0.4ms)  begin transaction
   User Exists? (18.8ms)  SELECT 1 AS one FROM "users" WHERE "users"."email" = ? LIMIT ?  [["email", "test@test.purpose"], ["LIMIT", 1]]
