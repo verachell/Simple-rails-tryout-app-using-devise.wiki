@@ -14,10 +14,12 @@ You can set up a user manually in the rails console covered in a tutorial at htt
 
 ```
 irb(main):002> myuser = User.new(email: 'test@test.purpose')
-```
-The output of this was:
-```
 => #<User id: nil, email: "test@test.purpose", created_at: nil, updated_at:...
+```
+
+add password 
+
+```
 irb(main):003> myuser.password = 'Catdog33'
 => "Catdog33"
 irb(main):004> myuser.save!
