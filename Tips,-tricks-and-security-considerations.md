@@ -72,3 +72,13 @@ Once someone's account email is known to a bad actor, they may choose to malicio
 
 ## In addition to lockable, use another layer of protection against brute force
 Lockable shouldn't be the only layer of defense against a brute force attack, but it's probably the best first option. Also consider one or both of `rack-attack` and the Apache module `mod-evasive` Neither of these will protect against a distributed attack though.
+
+See see https://www.rubysos.com/std-lib/how-to-test-my-ruby-on-rails-website-against-brute-force-properly/ 
+
+## Further things to look into
+confirmable
+trackable
+omniauthable
+
+## Further reading
+See  https://interviewprep.org/devise-ruby-on-rails-interview-questions/ for more info about considerations when using devise
