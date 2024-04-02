@@ -8,7 +8,7 @@ This app uses sqlite and is in the development environment. This is not a produc
 
 - A basic homepage that doesn't really do anything and whose content remains identical at all times whether the user is logged in or not. `localhost:3000`
 
-- 1 page whose URL may be widely known but whose content may only be accessed by a logged-in user (e.g. user dashboard) `localhost:3000/status`
+- 1 page whose URL may be widely known but whose content may only be accessed by a logged-in user (e.g. user dashboard) 
 
 - 1 page whose URL is not desired to be widely known outside of the organization and therefore returns a 404 unless accessed by a logged in user (e.g. unpublished blog posts that you don't want outsiders to know are even upcoming. Or a status page that gives devs info about the app, or anything else you want to tell search engines "nothing to see here" as opposed to insufficient permissions)
 
