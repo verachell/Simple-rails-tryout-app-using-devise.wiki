@@ -60,4 +60,9 @@ user.save
 
 However, it feels like a bit of a catch-22 that users can only update own password with registerable module, BUT on other hand if you don't want random ppl signing up then you should disable registerable.... which means users can't update own password from when already inside the app, other than using the reset mechanism via email, which you (for security reasons) might not want to have???
 
+## User model name(s) is mount point(s) - can't change easily or at all
+If using User model, the sign up, sign in, etc URL's will be under /users. Admin model will be under /admins. Think carefully what model name you want before installation. Note to self: be sure to have noindex etc on those pages (and/or on .htaccess??)
 
+**Can you change mount point later?** (Don't know - looks like it wouldn't be easy since it is based on the name of the model produced) If I could periodically move it easily without repurcussions (i.e. without errors or database issues) this could be useful for a 1-person system.
+
+You can have as many different models as you want in your app, for example if implementing scoped user roles. You can't allow their sign in URL's to collide though, so you'd have to be clear what you're mapping to what if you're making any changes to routes.rb
