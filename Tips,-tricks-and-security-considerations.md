@@ -76,9 +76,9 @@ Lockable shouldn't be the only layer of defense against a brute force attack, bu
 See see https://www.rubysos.com/std-lib/how-to-test-my-ruby-on-rails-website-against-brute-force-properly/ 
 
 ## Further things to look into
-confirmable
-trackable
-omniauthable
+- confirmable
+- trackable
+- omniauthable
 
 ## Further reading
 See  https://interviewprep.org/devise-ruby-on-rails-interview-questions/ for more info about considerations when using devise
